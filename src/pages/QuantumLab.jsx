@@ -232,7 +232,7 @@ export default function QuantumLab() {
       <section className="ql-section ql-virtual-section" id="virtual-lab">
         <div className="ql-section-heading">
           <div><span className="ql-index">03 / VIRTUAL FACILITIES</span><h2>Explore the <em>laboratory</em></h2></div>
-          <p>Continue from the simulations into the research areas, equipment and learning resources of the CQCC.</p>
+          <p>Continue from the simulations into the research areas, equipment and learning resources of the QCL.</p>
         </div>
         <div className="ql-virtual-grid">
           <Link to="/equipments" className="ql-virtual-card"><span className="ql-card-number">FACILITY / 01</span><div className="ql-virtual-icon">⌬</div><h3>Quantum equipment</h3><p>Explore the laboratory's equipment and infrastructure.</p><b>View equipment ↗</b></Link>
@@ -240,7 +240,7 @@ export default function QuantumLab() {
           <Link to="/subjects" className="ql-virtual-card"><span className="ql-card-number">LEARNING / 03</span><div className="ql-virtual-icon">∿</div><h3>Learning resources</h3><p>Browse quantum subjects and academic learning areas.</p><b>View subjects ↗</b></Link>
         </div>
       </section>
-      <div className="ql-footer-note">CQCC · SRMIST KATTANKULATHUR · QUANTUM RESEARCH & EDUCATION</div>
+      <div className="ql-footer-note">QCL · SRMIST KATTANKULATHUR · QUANTUM RESEARCH & EDUCATION</div>
     </div>
   );
 }

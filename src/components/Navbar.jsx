@@ -38,16 +38,12 @@ export default function Navbar() {
   return (
     <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-cyan-300/10">
       <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="CQCC home">
+        <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Quantum Communication Lab home">
           <img
             className="h-11 w-auto object-contain sm:h-12"
-            src={`${import.meta.env.BASE_URL}logo/cqcc_logo.png`}
-            alt="Center for Quantum Communication and Computing logo"
+            src={`${import.meta.env.BASE_URL}logo/qcl_logo.svg`}
+            alt="Quantum Communication Lab (QCL), SRMIST"
           />
-          <span className="hidden text-sm font-black uppercase tracking-[0.12em] text-white sm:block">
-            C<span className="text-cyan-300">QCC</span>
-            <span className="mt-0.5 block text-[9px] font-semibold tracking-[0.16em] text-slate-400">SRMIST · KTR</span>
-          </span>
         </Link>
 
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
