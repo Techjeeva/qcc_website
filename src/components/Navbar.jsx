@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Link, useLocation } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 
 const primaryLinks = [
   { to: "/", label: "Home", end: true },
@@ -25,12 +25,6 @@ const linkClass = ({ isActive }) =>
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
-
-  useEffect(() => {
-    setIsMenuOpen(false);
-  }, [location.pathname]);
-
   useEffect(() => {
     if (!isMenuOpen) return undefined;
     const closeOnEscape = (event) => {
@@ -57,7 +51,7 @@ export default function Navbar() {
 
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
           {primaryLinks.map((link) => (
-            <NavLink key={link.to} to={link.to} end={link.end} className={linkClass}>
+            <NavLink key={link.to} to={link.to} end={link.end} className={linkClass} onClick={() => setIsMenuOpen(false)}>
               {link.label}
             </NavLink>
           ))}
