@@ -5,6 +5,7 @@ const primaryLinks = [
   { to: "/", label: "Home", end: true },
   { to: "/about", label: "About" },
   { to: "/projects", label: "Research" },
+  { to: "/quantum-lab", label: "Quantum Lab" },
   { to: "/equipments", label: "Equipment" },
   { to: "/events", label: "Events" },
   { to: "/gallery", label: "Gallery" },

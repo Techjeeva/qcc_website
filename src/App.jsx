@@ -17,6 +17,7 @@ import Faculty from "./pages/Faculty";
 import Contact from "./pages/Contact";
 import QuantumClub from "./pages/QuantumClub";
 import Collaborations from "./pages/Collaborations";
+import QuantumLab from "./pages/QuantumLab";
 import "./App.css";
 
 function NotFound() {
@@ -54,6 +55,7 @@ export default function App() {
             <Route path="/subjects" element={<Subjects />} />
             <Route path="/equipments" element={<Equipments />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/quantum-lab" element={<QuantumLab />} />
             <Route path="/industrial-visits" element={<IndustrialVisits />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/achievements" element={<Achievements />} />
