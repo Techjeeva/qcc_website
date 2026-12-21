@@ -219,3 +219,42 @@ video {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Unified futuristic color system for legacy page components. */
+:root {
+  --cqcc-cyan: #67e8f9;
+  --cqcc-cyan-soft: #a5f3fc;
+  --cqcc-panel: rgba(7, 15, 29, 0.82);
+}
+
+[class*="text-amber-"] {
+  color: var(--cqcc-cyan-soft) !important;
+}
+
+[class*="border-amber-"] {
+  border-color: rgba(103, 232, 249, 0.2) !important;
+}
+
+[class*="bg-amber-950"] {
+  background-color: rgba(8, 145, 178, 0.08) !important;
+}
+
+[class*="bg-amber-500"] {
+  background-color: var(--cqcc-cyan) !important;
+  color: #04111b !important;
+}
+
+[class*="bg-\\[#0a0904\\]"] {
+  background-color: var(--cqcc-panel) !important;
+}
+
+[class*="shadow-amber-"] {
+  --tw-shadow-color: rgba(34, 211, 238, 0.12) !important;
+}
+
+@media (hover: hover) {
+  a,
+  button {
+    touch-action: manipulation;
+  }
+}
