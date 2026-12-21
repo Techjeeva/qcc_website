@@ -79,7 +79,7 @@ export default function Contact() {
                 Send Us a Message
               </h3>
               
-              <form action="#" method="POST" className="space-y-6">
+              <form action="mailto:qcsrmist@gmail.com" method="POST" encType="text/plain" className="space-y-6">
                 <div>
                   <label htmlFor="name" className="text-xs font-bold uppercase tracking-wider text-amber-100/50">Full Name</label>
                   <input 
@@ -111,12 +111,12 @@ export default function Contact() {
                   ></textarea>
                 </div>
                 
-                <div className="pt-2">
+                <p className="text-xs leading-relaxed text-amber-100/50">Submitting opens your default email application with the message details. No information is stored on this website.</p>\n                <div className="pt-2">
                   <button 
                     type="submit"
                     className="w-full py-4 px-6 text-xs font-black uppercase tracking-wider rounded-xl text-black bg-amber-500 hover:bg-amber-400 hover:shadow-[0_0_25px_rgba(245,158,11,0.4)] transition-all duration-300 focus:outline-none transform hover:-translate-y-0.5"
                   >
-                    Submit Message
+                    Open Email to Send
                   </button>
                 </div>
               </form>
