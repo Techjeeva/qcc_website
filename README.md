@@ -1,6 +1,6 @@
-# Center for Quantum Communication and Computing — SRMIST
+# Quantum Communication Lab — SRMIST
 
-A React-based public research and laboratory portal for the Center for Quantum Communication and Computing at SRM Institute of Science and Technology, Kattankulathur.
+A React-based public research and laboratory portal for the Quantum Communication Lab at SRM Institute of Science and Technology, Kattankulathur.
 
 ## Design direction
 
