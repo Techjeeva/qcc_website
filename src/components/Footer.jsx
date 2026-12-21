@@ -19,8 +19,8 @@ export default function Footer() {
             <NavLink to="/" className="flex items-center mb-6 group">
               <img
                 className="h-14 w-auto object-contain transition-transform group-hover:scale-105"
-                src="./logo/cqcc_logo2.png" 
-                alt="Quantum Computing Lab Logo"
+                src="./logo/qcl_logo.svg" 
+                alt="Quantum Communication Lab (QCL) logo"
               />
               <span className="ml-4 text-white font-black text-xl leading-tight">
                 CENTER FOR<br />
