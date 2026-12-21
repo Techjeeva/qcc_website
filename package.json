@@ -2,7 +2,7 @@
   "name": "cqcc",
   "homepage": "https://Techjeeva.github.io/qcc_website/",
   "private": true,
-  "version": "1.0.0",
+  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
