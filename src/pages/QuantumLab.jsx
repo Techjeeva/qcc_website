@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "./QuantumLab.css";
 
-const clamp = (value) => Math.max(-1, Math.min(1, value));
 const normalise = (v) => {
   const length = Math.hypot(v.x, v.y, v.z) || 1;
   return { x: v.x / length, y: v.y / length, z: v.z / length };
