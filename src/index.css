@@ -244,7 +244,7 @@ video {
   color: #04111b !important;
 }
 
-[class*="bg-\\[#0a0904\\]"] {
+[class*="0a0904"] {
   background-color: var(--cqcc-panel) !important;
 }
 
