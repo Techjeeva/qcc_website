@@ -1,11 +1,8 @@
-// src/App.js
-
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import ScrollToTop from "./components/ScrollToTop"; // Utility to scroll up on page change
+import ScrollToTop from "./components/ScrollToTop";
 
-// Import all your page components
 import Home from "./pages/Home";
 import About from "./pages/About";
 import MoUs from "./pages/MoUs";
@@ -19,25 +16,37 @@ import Events from "./pages/Events";
 import Faculty from "./pages/Faculty";
 import Contact from "./pages/Contact";
 import QuantumClub from "./pages/QuantumClub";
-import Collaborations from './pages/Collaborations';
-import "./App.css"; // Your global styles
+import Collaborations from "./pages/Collaborations";
+import "./App.css";
 
-function App() {
+function NotFound() {
   return (
-    <Router basename="/qcc_website"> {/* Enable routing */}
-      <div className="flex flex-col min-h-screen relative"> {/* Base layout */}
-        
-        {/* --- Global Background Elements --- */}
-        {/* Quantum pages now provide their own immersive visual layers. */}
-        {/* --- End Global Background Elements --- */}
+    <section className="min-h-[65vh] grid place-items-center px-6 py-24 text-center">
+      <div className="max-w-xl">
+        <p className="text-cyan-300 font-mono text-xs tracking-[0.3em] mb-4">ERROR 404 / SIGNAL LOST</p>
+        <h1 className="text-5xl sm:text-7xl font-black text-white mb-5">Page not found</h1>
+        <p className="text-slate-400 leading-relaxed mb-8">
+          The requested destination is not available. Return to the laboratory homepage to continue exploring.
+        </p>
+        <a className="inline-flex rounded-full bg-cyan-300 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-200 transition-colors" href={import.meta.env.BASE_URL}>
+          Return to home
+        </a>
+      </div>
+    </section>
+  );
+}
 
-        <ScrollToTop /> {/* Scrolls viewport to top on route change */}
-        
-        <Navbar />      {/* Always visible Navbar (Ensure it has z-index > 10) */}
-        {/* --- Main Content Area --- */}
-        {/* Pages rendered here based on URL */}
-        <main className="flex-grow relative z-20 pt-20"> {/* pt-20 to offset fixed Navbar height */}
-          <Routes> {/* The router's content switcher */}
+export default function App() {
+  const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
+  return (
+    <BrowserRouter basename={basename}>
+      <div className="app-shell relative flex min-h-screen flex-col overflow-x-clip">
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <ScrollToTop />
+        <Navbar />
+        <main id="main-content" className="relative z-20 flex-grow pt-20">
+          <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/mous" element={<MoUs />} />
@@ -52,15 +61,11 @@ function App() {
             <Route path="/faculty" element={<Faculty />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/collaborations" element={<Collaborations />} />
-            
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
-        {/* --- End Main Content Area --- */}
-
-        <Footer />      {/* Always visible Footer (Ensure it has z-index > 10) */}
+        <Footer />
       </div>
-    </Router>
+    </BrowserRouter>
   );
 }
-
-export default App;
