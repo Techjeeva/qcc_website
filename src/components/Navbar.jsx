@@ -41,13 +41,9 @@ export default function Navbar() {
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Quantum Communication Lab home">
           <img
             className="h-11 w-auto object-contain sm:h-12"
-            src={`${import.meta.env.BASE_URL}logo/cqcc_logo.png`}
-            alt="Quantum Communication Lab (QCL) logo"
+            src={`${import.meta.env.BASE_URL}logo/qcl_logo.svg`}
+            alt="Quantum Communication Lab (QCL), SRMIST"
           />
-          <span className="hidden text-sm font-black uppercase tracking-[0.12em] text-white sm:block">
-            C<span className="text-cyan-300">QCC</span>
-            <span className="mt-0.5 block text-[9px] font-semibold tracking-[0.16em] text-slate-400">SRMIST · KTR</span>
-          </span>
         </Link>
 
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
