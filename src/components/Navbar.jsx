@@ -1,130 +1,107 @@
-// src/components/Navbar.jsx
-import { NavLink } from 'react-router-dom';
-import React, { useState } from 'react';
+import { useEffect, useState } from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
+
+const primaryLinks = [
+  { to: "/", label: "Home", end: true },
+  { to: "/about", label: "About" },
+  { to: "/projects", label: "Research" },
+  { to: "/equipments", label: "Equipment" },
+  { to: "/events", label: "Events" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/faculty", label: "Faculty" },
+];
+
+const moreLinks = [
+  { to: "/subjects", label: "Subjects & Curriculum" },
+  { to: "/achievements", label: "Achievements" },
+  { to: "/industrial-visits", label: "Industrial Visits" },
+  { to: "/mous", label: "MoUs" },
+  { to: "/collaborations", label: "Collaborations" },
+  { to: "/quantumclub", label: "Quantum Club" },
+];
+
+const linkClass = ({ isActive }) =>
+  `nav-link ${isActive ? "nav-link-active" : ""}`;
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
-  // Define navigation links for the router
-  const navLinks = [
-    { to: '/', label: 'Home' },
-    { to: '/about', label: 'About' },
-    { to: '/projects', label: 'Projects' },
-    { to: '/gallery', label: 'Gallery' },
-    { to: '/events', label: 'Events' },
-    { to: '/faculty', label: 'Faculty' },
-    { to: '/quantumclub', label: 'QuantumClub' },
-  ];
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
 
-  // FIXED: Converted active status handler into clean, reliable Tailwind class strings
-  const getNavLinkClass = ({ isActive }) => {
-    return `py-2 transition-all duration-300 tracking-wide text-sm ${
-      isActive 
-        ? 'text-amber-400 font-black border-b-2 border-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]' 
-        : 'text-amber-100/70 font-semibold hover:text-amber-400'
-    }`;
-  };
-
-  const mobileNavLinkClass = ({ isActive }) => {
-    return `py-2 text-lg block transition-colors w-full ${
-      isActive 
-        ? 'text-amber-400 font-black drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]' 
-        : 'text-amber-100/80 font-semibold hover:text-amber-400'
-    }`;
-  };
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isMenuOpen]);
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-[#0a0904]/60 backdrop-blur-md border-b border-amber-900/30">
-      <div className="container mx-auto flex items-center justify-between h-20 px-4">
-        
-        {/* Logo links to Home */}
-        <NavLink to="/" className="flex items-center justify-center group">
+    <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-cyan-300/10">
+      <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="CQCC home">
           <img
-            className="h-12 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105"
-            src="./logo/cqcc_logo.png" 
-            alt="Quantum Computing Lab Logo"
+            className="h-11 w-auto object-contain sm:h-12"
+            src={`${import.meta.env.BASE_URL}logo/cqcc_logo.png`}
+            alt="Center for Quantum Communication and Computing logo"
           />
-          <span className="ml-3 text-white uppercase font-black hidden sm:block text-2xl tracking-wide leading-tight">
-            C<span className="text-amber-500">QCC</span>
+          <span className="hidden text-sm font-black uppercase tracking-[0.12em] text-white sm:block">
+            C<span className="text-cyan-300">QCC</span>
+            <span className="mt-0.5 block text-[9px] font-semibold tracking-[0.16em] text-slate-400">SRMIST · KTR</span>
           </span>
-        </NavLink>
+        </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center">
-          <ul className="flex items-center">
-            {navLinks.map((link) => (
-              <li key={link.to} className="px-5">
-                <NavLink
-                  to={link.to}
-                  className={getNavLinkClass}
-                >
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
+          {primaryLinks.map((link) => (
+            <NavLink key={link.to} to={link.to} end={link.end} className={linkClass}>
+              {link.label}
+            </NavLink>
+          ))}
+          <details className="nav-more relative">
+            <summary className="nav-link cursor-pointer list-none">Explore <span aria-hidden="true">⌄</span></summary>
+            <div className="nav-dropdown absolute right-0 top-full mt-4 min-w-56 rounded-2xl border border-cyan-300/15 p-2 shadow-2xl">
+              {moreLinks.map((link) => (
+                <NavLink key={link.to} to={link.to} className={linkClass}>
                   {link.label}
                 </NavLink>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </div>
+          </details>
         </nav>
 
-        {/* --- Gold Contact Button --- */}
-        <NavLink
-          to="/contact"
-          className={({ isActive }) => 
-            `hidden lg:block border-2 border-amber-500 rounded-full font-bold px-6 py-2 transition-all duration-300 text-sm tracking-wide ${
-              isActive 
-                ? 'bg-amber-500 text-black shadow-[0_0_20px_rgba(245,158,11,0.6)]' 
-                : 'text-amber-500 hover:bg-amber-500 hover:text-black hover:shadow-[0_0_15px_rgba(245,158,11,0.4)]'
-            }`
-          }
-        >
-          Contact Us
-        </NavLink>
-
-        {/* Mobile Menu Button */}
-        <div className="lg:hidden">
-          <button 
-            onClick={() => setIsMenuOpen(!isMenuOpen)} 
-            className="text-amber-400 hover:text-amber-300 focus:outline-none transition-colors"
-          >
-            {isMenuOpen ? (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-            ) : (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" /></svg>
-            )}
-          </button>
+        <div className="hidden xl:block">
+          <NavLink to="/contact" className="contact-nav-link">Contact us <span aria-hidden="true">↗</span></NavLink>
         </div>
+
+        <button
+          type="button"
+          className="menu-toggle inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-200/20 text-cyan-100 xl:hidden"
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setIsMenuOpen((open) => !open)}
+        >
+          {isMenuOpen ? (
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          ) : (
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          )}
+        </button>
       </div>
 
-      {/* --- Mobile Menu (Gold Theme) --- */}
       {isMenuOpen && (
-        <nav className="lg:hidden bg-[#0a0904]/95 backdrop-blur-xl px-4 pt-4 pb-8 border-b border-amber-900/40">
-          <ul className="flex flex-col items-center space-y-5">
-            {navLinks.map((link) => (
-              <li key={link.to} className="w-full text-center">
-                <NavLink
-                  to={link.to}
-                  onClick={() => setIsMenuOpen(false)} 
-                  className={mobileNavLinkClass}
-                >
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
-            <li className="w-full pt-2">
-              <NavLink
-                to="/contact"
-                onClick={() => setIsMenuOpen(false)}
-                className={({ isActive }) => 
-                  `block rounded-full font-bold px-8 py-3 text-center transition-all ${
-                    isActive 
-                      ? 'bg-amber-400 text-black shadow-[0_0_25px_rgba(245,158,11,0.6)]' 
-                      : 'bg-amber-500 text-black shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:bg-amber-400'
-                  }`
-                }
-              >
-                Contact Us
+        <nav id="mobile-navigation" className="mobile-navigation border-t border-cyan-300/10 px-5 pb-6 pt-3 xl:hidden" aria-label="Mobile navigation">
+          <div className="mx-auto grid max-w-2xl grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3">
+            {[...primaryLinks, ...moreLinks, { to: "/contact", label: "Contact us" }].map((link) => (
+              <NavLink key={link.to} to={link.to} end={link.end} className={linkClass} onClick={() => setIsMenuOpen(false)}>
+                {link.label}
               </NavLink>
-            </li>
-          </ul>
+            ))}
+          </div>
         </nav>
       )}
     </header>
