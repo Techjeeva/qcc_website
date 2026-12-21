@@ -2,14 +2,15 @@
   "name": "cqcc",
   "homepage": "https://Techjeeva.github.io/qcc_website/",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:github-pages": "vite build --base=/qcc_website/",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build",
+    "predeploy": "npm run build:github-pages",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
