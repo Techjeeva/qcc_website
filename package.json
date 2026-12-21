@@ -7,9 +7,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:github-pages": "vite build --base=/qcc_website/",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build",
+    "predeploy": "npm run build:github-pages",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {

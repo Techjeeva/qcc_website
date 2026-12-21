@@ -1,41 +1,73 @@
-🌌 Quantum Computing Laboratory Portal
-An elite, high-performance web platform designed for the Center for Quantum Communication and Computing at SRMIST-KTR. Engineered with a premium Gold Glassmorphic layout system, this terminal showcase serves as a world-class portal tracking next-generation computational paradigms, localized algorithmic frameworks, secure cryptographic communication hardware, and active institutional MoUs.
+# Center for Quantum Communication and Computing — SRMIST
 
-🎨 Design Language & Philosophy
-The user interface breaks away from traditional dashboard frameworks, adopting a unified deep-space obsidian environment accented by metallic gold micro-fuses and localized glass panels.
+A React-based public research and laboratory portal for the Center for Quantum Communication and Computing at SRM Institute of Science and Technology, Kattankulathur.
 
-Obsidian Canvas: #030302 base layer preventing bleed and keeping ambient focus high.
+## Design direction
 
-Gold Glassmorphism: Dense dark glass panels (bg-[#0a0904]/70) bound by subtle gold vectors (border-amber-900/30).
+The portal uses a futuristic research aesthetic: deep-space navy surfaces, cyan quantum accents, subtle glass panels, responsive layouts and CSS-based quantum communication visuals. Existing laboratory content, faculty profiles, equipment information, photographs, events and collaboration records are retained.
 
-Unified Fluid Transitions: Asymmetric layout segments and smooth component mount routines powered by Tailwind hardware acceleration.
+## Existing portal sections
 
-⚡ Key Features & Structural Architecture
-Central Lab Terminal Engine (Home.jsx): Seamless landing array presenting the core branding identity alongside a localized, responsive laboratory metrics dashboard.
+- Home and quantum communication visualisation
+- About the laboratory
+- Research and development projects
+- Laboratory equipment
+- Subjects and curriculum
+- Faculty
+- Events and gallery
+- Achievements and industrial visits
+- MoUs and collaborations
+- Quantum Club
+- Contact and location
 
-Advanced Equipment Portfolio (Equipments.jsx): Alternating glass-plate display showcasing operational physical kits (QRNG entropy harvesters, Fiber QKD benches, Topological wave modulators) and upcoming hardware pipelines.
+## Technology
 
-Curriculum & Electives Console (Subjects.jsx): Interactive accordion engine mapping both foundational core algorithms and advanced elective paths with fluid, rotatable geometric assets.
+- React 19
+- Vite 8
+- React Router 7
+- Tailwind CSS 4
+- CSS animations and responsive layouts
 
-Strategic MoU Tracking Display (MoUs.jsx): Automated partner gallery utilizing adaptive filters (brightness-0 invert opacity-40) to smoothly render corporate brand layouts.
+## Local development
 
-Industrial Visits Track (IndustrialVisits.jsx): Structured repository displaying elite field visits (IBM, ISRO, Google Quantum AI) with unified silver-to-chroma transition cards.
+Use Node.js 22 or a compatible supported version.
 
-🛠️ Tech Stack & Dependencies
-The system is constructed completely on decoupled modern front-end layers:
+```bash
+npm ci
+npm run dev
+```
 
-Core Framework: React 18+ (Functional components, Hooks layout paradigm)
+## Quality checks
 
-Styling Engine: Tailwind CSS v3+ (Utility-first, customized arbitrary configurations)
+```bash
+npm run lint
+npm run build
+```
 
-Routing System: React Router DOM v6 (Secure client-side navigation paths)
+## Deployment
 
-Visual Enhancements: Native CSS Backdrop-Blurs & PostCSS optimization matrices
+### Vercel
 
-npm run build 
-git add .
-git commit -m "fixed github pages"
-git push origin main --force
+The Vercel build uses the domain root:
 
+```bash
+npm run build
+```
 
-npm run deploy       
+The included `vercel.json` rewrite supports client-side React Router URLs. Connect the GitHub repository to Vercel and use the repository root as the project root.
+
+### GitHub Pages
+
+GitHub Pages uses the repository sub-path `/qcc_website/`:
+
+```bash
+npm run build:github-pages
+```
+
+The GitHub Actions workflow builds the site, creates a `404.html` SPA fallback and deploys the artifact when changes reach `main`. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source.
+
+## Notes
+
+- The interactive Alice/Bob quantum channel is an educational visualisation, not a hardware-connected QKD implementation.
+- Keep project statuses, staff details, statistics, partner names and contact information accurate and institutionally approved.
+- Do not commit API keys, passwords, private credentials or other secrets.

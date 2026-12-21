@@ -2,9 +2,8 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  plugins: [
-    tailwindcss(),
-  ],
-  base: '/qcc_website', // Ensures correct asset paths for GitHub Pages deployment
-  //base: process.env.VITE_BASE_PATH || '/qcc_website', // Use environment variable for base URL, default to '/'
+  plugins: [tailwindcss()],
+  // Vercel serves the app at the domain root. GitHub Pages uses the
+  // dedicated build:github-pages script with its repository sub-path.
+  base: '/',
 })
