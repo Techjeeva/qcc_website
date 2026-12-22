@@ -70,3 +70,58 @@ main { background:#f5f7fb; }
 }
 @media(hover:hover) { a,button { touch-action:manipulation; } }
 @media(max-width:640px) { .quantum-background { opacity:.16; } }
+
+
+/* Site-wide SRMIST heading, content-surface and accent correction. */
+:root { --qcl-navy:#123b72; --qcl-navy-deep:#082b57; --qcl-gold:#c5a044; --qcl-ink:#172b4d; --qcl-muted:#58677d; }
+main { color:var(--qcl-ink); }
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  color:var(--qcl-navy);
+}
+main p { color:var(--qcl-muted); }
+main [class*="text-white"],
+main [class*="text-amber-100"],
+main [class*="text-amber-200"],
+main [class*="text-amber-300"],
+main [class*="text-amber-400"],
+main [class*="text-amber-500"] { color:var(--qcl-navy)!important; }
+main [class*="bg-[#0a0904]"],
+main [class*="bg-amber-950"],
+main [class*="bg-gray-900"],
+main [class*="bg-slate-900"] {
+  background:rgba(255,255,255,.96)!important;
+  color:var(--qcl-ink)!important;
+  border-color:rgba(18,59,114,.14)!important;
+  box-shadow:0 12px 32px rgba(8,43,87,.07);
+}
+main [class*="border-amber-"] { border-color:rgba(197,160,68,.45)!important; }
+main [class*="bg-amber-500"], main [class*="bg-amber-400"] {
+  background-color:var(--qcl-gold)!important;color:#102746!important;
+}
+main [class*="text-amber-"] { color:#9a741c!important; }
+
+/* Preserve the deliberately dark quantum simulation and hero surfaces. */
+main .quantum-hero, main .quantum-hero *,
+main .ql-hero, main .ql-hero *,
+main .quantum-lab-page .ql-section,
+main .quantum-lab-page .ql-section * {
+  color:initial;
+}
+main .quantum-hero h1, main .quantum-hero h1 *,
+main .ql-hero h1, main .ql-hero h1 *,
+main .quantum-lab-page .ql-section-heading h2,
+main .quantum-lab-page .ql-section-heading h2 em { color:inherit; }
+main .quantum-hero h1 span { color:transparent; }
+main .quantum-hero p, main .ql-hero p { color:#aab7ca!important; }
+main .quantum-intro h2 { color:var(--qcl-navy)!important; }
+main .quantum-intro h2 span { color:var(--qcl-gold)!important; }
+
+/* Canvas follows the document as the user scrolls, rather than staying fixed. */
+.quantum-background {
+  position:absolute;
+  inset:0 auto auto 0;
+  height:100%;
+  opacity:.19;
+  mix-blend-mode:multiply;
+}
+.app-shell { position:relative; }

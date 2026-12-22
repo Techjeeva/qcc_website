@@ -30,7 +30,7 @@ export default function QuantumBackground() {
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       width = window.innerWidth;
-      height = window.innerHeight;
+      height = Math.max(window.innerHeight, document.documentElement.scrollHeight);
       canvas.width = Math.floor(width * ratio);
       canvas.height = Math.floor(height * ratio);
       canvas.style.width = width + "px";
@@ -144,6 +144,8 @@ export default function QuantumBackground() {
     resize();
     if (!reducedMotion) animate();
     window.addEventListener("resize", resize);
+    const pageObserver = new ResizeObserver(resize);
+    pageObserver.observe(document.querySelector(".app-shell") || document.body);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerout", onPointerOut);
     document.addEventListener("visibilitychange", onVisibility);
@@ -151,6 +153,7 @@ export default function QuantumBackground() {
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
+      pageObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerout", onPointerOut);
       document.removeEventListener("visibilitychange", onVisibility);
