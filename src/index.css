@@ -125,3 +125,26 @@ main .quantum-intro h2 span { color:var(--qcl-gold)!important; }
   mix-blend-mode:multiply;
 }
 .app-shell { position:relative; }
+
+
+/* Final page-heading palette: readable navy on the light institutional surfaces. */
+main h1, main h2, main h3, main h4, main h5, main h6,
+main h1.text-white, main h2.text-white, main h3.text-white,
+main h4.text-white, main h5.text-white, main h6.text-white {
+  color: #123b72 !important;
+}
+/* Gold is reserved for small accents and highlighted words, not full headings. */
+main h1 [class*="text-amber-"], main h2 [class*="text-amber-"],
+main h3 [class*="text-amber-"], main h4 [class*="text-amber-"] {
+  color: #9a741c !important;
+}
+/* Keep non-heading copy readable after converting legacy dark cards to white. */
+main p, main li, main blockquote { color: #58677d; }
+main p.text-white, main li.text-white { color: #58677d !important; }
+main p[class*="text-amber-"], main li[class*="text-amber-"] { color: #58677d !important; }
+/* Preserve the dark quantum hero's intentional contrast and cyan/gold treatment. */
+main .quantum-hero h1, main .quantum-hero h2,
+main .ql-hero h1, main .ql-hero h2 { color: #f4f8ff !important; }
+main .quantum-hero p, main .ql-hero p { color: #aab7ca !important; }
+main .quantum-hero h1 span { color: transparent !important; }
+main .quantum-lab-page .ql-section-heading h2 { color: #123b72 !important; }
