@@ -133,6 +133,9 @@ export default function QuantumBackground() {
       pointer.active = true;
     };
     const onPointerLeave = () => { pointer.active = false; };
+    const onPointerOut = (event) => {
+      if (!event.relatedTarget) onPointerLeave();
+    };
     const onVisibility = () => {
       if (document.hidden) window.cancelAnimationFrame(frame);
       else if (!reducedMotion) animate();
@@ -142,15 +145,14 @@ export default function QuantumBackground() {
     if (!reducedMotion) animate();
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerout", (event) => {
-      if (!event.relatedTarget) onPointerLeave();
-    });
+    window.addEventListener("pointerout", onPointerOut);
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerout", onPointerOut);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
