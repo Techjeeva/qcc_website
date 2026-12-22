@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "./QuantumLab.css";
+import QuantumChannel from "../components/QuantumChannel";
+import "../components/QuantumChannel.css";
 
 const normalise = (v) => {
   const length = Math.hypot(v.x, v.y, v.z) || 1;
@@ -156,6 +158,8 @@ export default function QuantumLab() {
         <p>Explore qubit states, experiment with quantum gates and understand secure key exchange through guided simulations.</p>
         <div className="ql-hero-tags"><span>QUBIT VISUALISER</span><span>QUANTUM GATES</span><span>BB84 PROTOCOL</span></div>
       </section>
+
+      <section className="px-4 py-12 sm:px-6 lg:px-8"><div className="mx-auto max-w-6xl"><QuantumChannel /></div></section>
 
       <section className="ql-section" id="bloch-lab">
         <div className="ql-section-heading">
