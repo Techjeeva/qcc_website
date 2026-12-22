@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import QuantumBackground from "./components/QuantumBackground";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -45,6 +46,7 @@ export default function App() {
       <div className="app-shell relative flex min-h-screen flex-col overflow-x-clip">
         <a className="skip-link" href="#main-content">Skip to content</a>
         <ScrollToTop />
+        <QuantumBackground />
         <Navbar />
         <main id="main-content" className="relative z-20 flex-grow pt-20">
           <Routes>
