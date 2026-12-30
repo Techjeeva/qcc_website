@@ -57,3 +57,10 @@
 .home-contact .contact-section,.home-contact #contact{min-height:0}
 @media(max-width:800px){.quantum-intro{grid-template-columns:1fr;padding-top:4.5rem;padding-bottom:4.5rem}.intro-quantum-visual{width:min(100%,350px);margin-top:1rem}.mou-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.equipment-card{grid-template-columns:1fr}.equipment-card:nth-child(even) .equipment-photo{order:0}.equipment-photo img{height:260px}}
 @media(max-width:480px){.mou-logo-grid{gap:.75rem}.mou-logo-card{min-height:125px;padding:1rem}.mou-logo-card img{height:55px}.curriculum-item>button{padding:1rem;font-size:.9rem}.curriculum-answer{padding-left:1rem;padding-right:1rem}}
+
+
+.impact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:3rem}
+.impact-card{padding:1.6rem 1rem;text-align:center;background:#fff;border:1px solid #e1e7ef;border-radius:14px;box-shadow:0 8px 24px rgba(8,43,87,.05)}
+.impact-card strong{display:block;margin-bottom:.45rem;color:#123b72;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:850;letter-spacing:-.04em}
+.impact-card span{color:#64748b;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:700px){.impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
