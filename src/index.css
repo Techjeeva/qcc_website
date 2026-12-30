@@ -156,3 +156,22 @@ html, body, #root {
   position: relative;
   z-index: 30;
 }
+
+
+/* Brand and hero contrast: prevent global light-theme rules from darkening hero text. */
+main .quantum-hero { color:#eefaff!important; }
+main .quantum-hero .quantum-hero-content,
+main .quantum-hero .quantum-hero-content .quantum-eyebrow { color:#9fefff!important; }
+main .quantum-hero .quantum-hero-content h1 { color:#eefaff!important; }
+main .quantum-hero .quantum-hero-content h1 span {
+  background:linear-gradient(100deg,#f1fbff 5%,#52edff 52%,#9b7aff 96%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;
+}
+main .quantum-hero .quantum-hero-content h1 strong { color:#b9c7dc!important; }
+main .quantum-hero .quantum-hero-content .quantum-kicker { color:#9aaac2!important; }
+main .quantum-hero .quantum-hero-content p { color:#c1ccda!important; }
+main .quantum-hero .quantum-metrics span { color:#a2b1c6!important; }
+main .quantum-hero .quantum-metrics strong { color:#66f2ff!important; }
+main .quantum-hero .node b,main .quantum-hero .core-caption { color:#a6b5c9!important; }
+main .quantum-hero .core-caption b { color:#66f2ff!important; }
