@@ -1,158 +1,37 @@
-// src/pages/Equipments.jsx
-import React from 'react';
+import React from "react";
+
+const availableEquipment = [
+  { name: "Quantum Cryptography Analogy Kit", image: "qcr.png", description: "A hands-on demonstration kit designed to introduce the fundamental principles of Quantum Key Distribution (QKD).", features: ["Demonstrates the BB84 protocol using polarized-light configurations", "Illustrates photon polarization states across an optical setup", "Includes sender (Alice), receiver (Bob) and eavesdropper (Eve) modules"] },
+  { name: "Quantum Eraser Demonstration Kit", image: "qek.png", description: "An interactive teaching kit for exploring the quantum eraser phenomenon, measurement and the role of which-path information.", features: ["Demonstrates wave-particle behaviour using a double-slit setup", "Explores the role of which-path information", "Supports demonstrations of foundational quantum optics"] },
+  { name: "Quantum Random Number Generator (QRNG) Kit", image: "qrng.png", description: "A laboratory kit for exploring quantum random-number generation and the extraction of entropy from optical measurements.", features: ["Introduces optical approaches to quantum randomness", "Includes beam-splitter-based measurement concepts", "Supports study of random-bit generation and statistical testing"] },
+  { name: "Armos QKD Research Platform", image: "qkd.jpg", description: "A quantum key distribution research platform for studying secure key exchange and quantum communication systems.", features: ["Supports practical study of quantum key distribution", "Provides a platform for investigating optical communication", "Can be used for protocol and system demonstrations"] },
+  { name: "Trops (QRNG)", image: "tropos.webp", description: "An optical research and prototyping setup for exploring spatial light modulation and structured optical states.", features: ["Supports experiments with spatial light modulation", "Enables exploration of optical vortices and orbital angular momentum", "Provides a platform for quantum optics demonstrations"] },
+];
 
 export default function Equipments() {
-  const availableEquipment = [
-    {
-      name: "Quantum Cryptography Analogy Kit",
-      image: "./equipments/qcr.png",
-      description:
-        "A hands-on demonstration kit designed to teach the fundamental principles of Quantum Key Distribution (QKD) in a clear and accessible way.",
-      features: [
-        "Simulates BB84 protocol using polarized light configurations",
-        "Visualizes real-time photon polarization states over optical baselines",
-        "Includes independent sender (Alice), receiver (Bob), and eavesdropper (Eve) modules",
-      ],
-    },
-    {
-      name: "Quantum Eraser Demonstration Kit",
-      image: "./equipments/qek.png",
-      description:
-        "Explore the fascinating concepts of quantum superposition and the measurement problem with this interactive kit that demonstrates the quantum eraser phenomenon.",
-      features: [
-        "Demonstrates wave-particle duality via Young's double-slit interference overrides",
-        "Explores the structural role of 'which-path' information erasure mechanics",
-        "Ideal for advanced physics demonstrations and foundational wave mechanics",
-      ],
-    },
-    {
-      name: "Quantum Random Number Generator (QRNG) Kit",
-      image: "./equipments/qrng.png",
-      description:
-        "An advanced Quantum Random Number Generator (QRNG) subsystem leveraging vacuum state fluctuations and single-photon split detection paths to harvest true quantum entropy.",
-      features: [
-        "Generates true, non-deterministic random bitstreams at up to 100 Mbps rates",
-        "Utilizes beam-splitter shot noise extraction and state-of-the-art post-processing modules",
-        "Features integrated NIST SP 800-22 real-time randomness verification software",
-      ],
-    },
-    {
-      name: "Armos QKD Research Platform",
-      image: "./equipments/qkd.jpg",
-      description:
-        "A continuous-variable and discrete-variable telecom-band Quantum Key Distribution system engineered to validate phase-encoded security schemas across scalable network grids.",
-      features: [
-        "Implements full polarization-entangled state and decoy-state BB84 protocols",
-        "Operating natively at telecom wavelength metrics (1550nm) for low attenuation loss",
-        "Active polarization drift auto-compensation tracking for 24/7 standalone execution",
-      ],
-    },
-    {
-      name: "Trops(QRNG)",
-      image: "./equipments/tropos.webp",
-      description:
-        "A high-precision optical prototyping bench focused on mapping spatial light modulations, orbital angular momentum (OAM), and topologically protected quantum states.",
-      features: [
-        "Features micro-programmable liquid-crystal-on-silicon (LCoS) Spatial Light Modulators",
-        "Generates, modulates, and diagnostics higher-order optical vortices and knot arrays",
-        "Robust cross-talk isolation platform optimized for quantum spatial state multiplexing",
-      ],
-    },
-  ];
-
-  const comingSoonEquipment = {
-    name: "New Equipment Coming Soon",
-    description:
-      "We are actively acquiring new state-of-the-art cryostats, single-photon detector arrays, and diamond NV-center platforms for advanced research in quantum sensing and multi-node simulation. Check back soon for updates!",
-  };
-
   return (
-    <section id="equipments" className="py-20 px-4 min-h-screen">
+    <section id="equipments" className="equipment-section py-16 px-4">
       <div className="container mx-auto max-w-6xl">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <h2 className="text-4xl font-black mb-4 text-white uppercase tracking-tight">
-            Our Lab Equipment
-          </h2>
-          <div className="h-1 w-16 bg-amber-500 mx-auto mb-6 rounded-full"></div>
-          <p className="text-lg text-amber-100/70 leading-relaxed">
-            From specialized educational kits to advanced research instrumentation platforms, our laboratory is 
-            equipped to make complex quantum mechanics tangible and drive scalable deep-tech innovation.
-          </p>
-        </div>
-
-        {/* Alternating Layout for Available Equipment */}
-        <div className="space-y-16">
+        <header className="section-header">
+          <p className="section-eyebrow">LABORATORY INFRASTRUCTURE</p>
+          <h2>Our Lab Equipment</h2><div className="section-rule" />
+          <p>Explore the demonstration kits and research equipment available in the laboratory.</p>
+        </header>
+        <div className="equipment-list">
           {availableEquipment.map((equipment, index) => (
-            <div
-              key={index}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-[#0a0904]/70 backdrop-blur-md border border-amber-900/30 p-8 sm:p-10 rounded-xl shadow-2xl transition-all duration-300 hover:border-amber-500/40 hover:shadow-amber-500/5 group"
-            >
-              {/* Image Column */}
-              <div
-                className={`order-1 ${
-                  index % 2 !== 0 ? "lg:order-2" : "lg:order-1"
-                }`}
-              >
-                <div className="overflow-hidden rounded-lg border border-amber-900/20 shadow-inner bg-black/40">
-                  <img
-                    src={equipment.image}
-                    alt={equipment.name}
-                    className="w-full h-auto max-h-80 object-cover object-center transition-transform duration-500 group-hover:scale-102"
-                  />
-                </div>
+            <article className="equipment-card" key={equipment.name}>
+              <div className={`equipment-photo ${index % 2 ? "equipment-photo-reverse" : ""}`}>
+                <img src={`${import.meta.env.BASE_URL}equipments/${equipment.image}`} alt={equipment.name} loading="lazy" />
               </div>
-
-              {/* Text Content Column */}
-              <div
-                className={`order-2 ${
-                  index % 2 !== 0 ? "lg:order-1" : "lg:order-2"
-                }`}
-              >
-                {/* Available Accent Badge */}
-                <span className="inline-block bg-amber-500/10 border border-amber-500/40 text-amber-400 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-md mb-4 shadow-sm">
-                  Active Operational
-                </span>
-                
-                <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-amber-400 transition-colors duration-200 tracking-wide">
-                  {equipment.name}
-                </h3>
-                
-                <p className="text-amber-100/70 text-sm leading-relaxed mb-6">
-                  {equipment.description}
-                </p>
-                
-                <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
-                  Key Specifications & Features:
-                </h4>
-                
-                <ul className="space-y-2.5">
-                  {equipment.features.map((feature, i) => (
-                    <li key={i} className="flex items-start text-sm text-amber-100/60">
-                      <span className="text-amber-500 font-bold mr-2.5 mt-0.5 select-none">✦</span>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="equipment-copy">
+                <span className="equipment-index">EQUIPMENT {String(index + 1).padStart(2, "0")}</span>
+                <h3>{equipment.name}</h3><p>{equipment.description}</p>
+                <h4>Key features</h4>
+                <ul>{equipment.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
               </div>
-            </div>
+            </article>
           ))}
         </div>
-
-        {/* --- "Coming Soon" Box --- */}
-        <div className="mt-20 bg-[#0a0904]/40 backdrop-blur-md border border-dashed border-amber-900/40 text-center p-12 rounded-xl max-w-4xl mx-auto shadow-xl">
-          <div className="w-12 h-12 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mb-4 mx-auto shadow-md">
-            <span className="text-xl font-bold text-amber-400">+</span>
-          </div>
-          <h3 className="text-xl font-black text-white uppercase tracking-wider mb-2">
-            {comingSoonEquipment.name}
-          </h3>
-          <p className="text-amber-100/60 text-sm max-w-xl mx-auto leading-relaxed">
-            {comingSoonEquipment.description}
-          </p>
-        </div>
-
       </div>
     </section>
   );
