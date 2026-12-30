@@ -38,10 +38,10 @@ export default function Navbar() {
       </div>
       <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Quantum Communication Lab home">
-          <img className="h-11 w-auto object-contain sm:h-12" src={`${import.meta.env.BASE_URL}logo/qcl_logo.svg`} alt="Quantum Communication Lab (QCL), SRMIST" />
-          <span className="hidden border-l border-slate-200 pl-3 leading-tight sm:block">
-            <strong className="block text-sm font-extrabold tracking-tight text-[#123b72] md:text-base">Quantum Communication Lab</strong>
-            <small className="text-[10px] font-semibold text-slate-500">SRMIST · School of Computing</small>
+          <img className="h-14 w-auto max-w-[76px] object-contain sm:h-16 sm:max-w-[88px]" src={`${import.meta.env.BASE_URL}logo/qcl_logo.svg`} alt="Quantum Communication Lab (QCL), SRMIST" />
+          <span className="hidden border-l border-slate-200 pl-3 leading-tight sm:block min-w-[190px]">
+            <strong className="block text-base font-extrabold tracking-tight text-[#123b72] md:text-lg">Quantum Communication Lab</strong>
+            <small className="text-xs font-semibold text-slate-500">SRMIST · School of Computing</small>
           </span>
         </Link>
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
